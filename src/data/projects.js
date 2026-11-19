@@ -137,6 +137,28 @@ const projects = [
     featured: true,
     img: images["JS Quiz App.png"],
   },
+  {
+    id: 13,
+    title: "PHP MasterQuest",
+    description: "A practical project-based journey through PHP + MySQL.",
+    tech: ["PHP", "MySQL", "Bootstrap"],
+    liveLink:
+      "https://phpmasterquest.gt.tc/",
+    githubLink: "https://github.com/vatsalsaxena22/masterquest-php",
+    featured: true,
+    img: images["PHP MasterQuest.png"],
+  },
+  {
+    id: 14,
+    title: "FreeBizKit",
+    description: "All the little tools you need to run your business - together, and completely free.",
+    tech: ["TypeScript", "React", "TanStack Start"],
+    liveLink:
+      "https://freebizkit.netlify.app/",
+    githubLink: "https://github.com/vatsalsaxena22/freebizkit",
+    featured: true,
+    img: images["FreeBizKit.png"],
+  },
 ];
 
 export default projects;
