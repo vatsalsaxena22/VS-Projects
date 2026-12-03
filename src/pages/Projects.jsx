@@ -325,7 +325,7 @@ const Projects = () => {
             {upcoming.map(({ icon, title, text }) => (
               <div
                 key={title}
-                className="flex items-start gap-4 rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 p-5"
+                className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm px-4 py-3 sm:px-5 sm:py-4"
               >
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/[0.08] text-lg text-brand">
                   <FontAwesomeIcon icon={icon} aria-hidden="true" />
