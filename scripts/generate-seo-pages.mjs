@@ -23,6 +23,7 @@ function meta(attribute, key, value) {
 
 function metadataMarkup(page, pathname) {
   const canonical = `${SITE_URL}${page.path || pathname}`;
+  const socialDescription = page.socialDescription || page.description;
   const robots = page.noIndex ? "noindex, nofollow" : "index, follow";
   const tags = [
     `<title>${page.title}</title>`,
@@ -35,7 +36,7 @@ function metadataMarkup(page, pathname) {
     meta("property", "og:site_name", "VS Projects"),
     meta("property", "og:locale", "en_US"),
     meta("property", "og:title", page.title),
-    meta("property", "og:description", page.description),
+    meta("property", "og:description", socialDescription),
     ...(!page.noIndex ? [meta("property", "og:url", canonical)] : []),
     meta("property", "og:image", OG_IMAGE),
     meta("property", "og:image:secure_url", OG_IMAGE),
@@ -45,7 +46,7 @@ function metadataMarkup(page, pathname) {
     meta("property", "og:image:alt", "VS Projects by Vatsal Saxena"),
     meta("name", "twitter:card", "summary_large_image"),
     meta("name", "twitter:title", page.title),
-    meta("name", "twitter:description", page.description),
+    meta("name", "twitter:description", socialDescription),
     meta("name", "twitter:image", OG_IMAGE),
     meta("name", "twitter:image:alt", "VS Projects by Vatsal Saxena"),
   ];

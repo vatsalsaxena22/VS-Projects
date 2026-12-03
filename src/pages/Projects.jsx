@@ -17,13 +17,7 @@ import mobileAppIllustration from "../assets/svg/mobile-app.svg";
 
 const ALL = "All";
 
-/*
-  Optional fields read from each project in ../data/projects:
-    category     -> "Self", "Side", "Learning" ... (drives the filter chips)
-    tags | tech | stack | technologies -> string[] (used for search + tech count)
-  If a project has none of these, the page still works: the chips and
-  tech stat simply stay hidden.
-*/
+
 const asText = (value) => (typeof value === "string" ? value.trim() : "");
 
 const techOf = (project) => {
@@ -180,7 +174,7 @@ const Projects = () => {
             {/* Category chips */}
             {categories.length > 1 ? (
               <div
-                className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 scrollbar-none [&::-webkit-scrollbar]:hidden"
                 role="group"
                 aria-label="Filter by category"
               >
@@ -327,7 +321,7 @@ const Projects = () => {
                 key={title}
                 className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm px-4 py-3 sm:px-5 sm:py-4"
               >
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/[0.08] text-lg text-brand">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/8 text-lg text-brand">
                   <FontAwesomeIcon icon={icon} aria-hidden="true" />
                 </span>
                 <div>

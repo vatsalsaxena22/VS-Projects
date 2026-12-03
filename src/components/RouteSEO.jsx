@@ -44,6 +44,7 @@ export default function RouteSEO() {
 
   useEffect(() => {
     const canonical = `${SITE_URL}${page.path || pathname}`;
+    const socialDescription = page.socialDescription || page.description;
     document.title = page.title;
 
     setMeta("name", "description", page.description);
@@ -51,7 +52,7 @@ export default function RouteSEO() {
     setMeta("name", "robots", page.noIndex ? "noindex, nofollow" : "index, follow");
     setMeta("name", "googlebot", page.noIndex ? "noindex, nofollow" : "index, follow");
     setMeta("property", "og:title", page.title);
-    setMeta("property", "og:description", page.description);
+    setMeta("property", "og:description", socialDescription);
     setMeta("property", "og:type", "website");
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:site_name", "VS Projects");
@@ -64,7 +65,7 @@ export default function RouteSEO() {
     setMeta("property", "og:image:alt", "VS Projects by Vatsal Saxena");
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", page.title);
-    setMeta("name", "twitter:description", page.description);
+    setMeta("name", "twitter:description", socialDescription);
     setMeta("name", "twitter:image", OG_IMAGE);
     setMeta("name", "twitter:image:alt", "VS Projects by Vatsal Saxena");
     setCanonical(canonical);

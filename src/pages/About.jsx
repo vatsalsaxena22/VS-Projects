@@ -64,7 +64,7 @@ export default function About() {
                 height={700}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/10] lg:aspect-[4/5]"
+                className="aspect-4/3 w-full object-cover object-center sm:aspect-16/10 lg:aspect-4/5"
               />
               <span className="absolute bottom-3 left-3 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur sm:bottom-4 sm:left-4">
                 Based in India
