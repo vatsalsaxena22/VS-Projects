@@ -8,7 +8,7 @@ export default function ProjectCard({
   img,
 }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200/90 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#233DFF]/25 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200/90 bg-white shadow-project-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/25 hover:shadow-project-card-hover">
 
       {/* IMAGE */}
       <div className="relative overflow-hidden border-b border-gray-100 bg-gray-50">
@@ -29,7 +29,7 @@ export default function ProjectCard({
           {tech.map((tag, idx) => (
             <span
               key={`${tag}-${idx}`}
-              className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#233DFF]"
+              className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-micro font-bold uppercase tracking-[0.12em] text-brand"
             >
               {tag}
             </span>

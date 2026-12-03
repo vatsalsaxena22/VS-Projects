@@ -21,25 +21,25 @@ const socialLinks = [
   {
     icon: faWhatsapp,
     url: "https://wa.me/919956304705",
-    color: "#25D366",
+    color: "var(--social-whatsapp)",
     name: "WhatsApp",
   },
   {
     icon: faGithub,
     url: "https://github.com/vatsalsaxena22",
-    color: "#181717",
+    color: "var(--social-github)",
     name: "GitHub",
   },
   {
     icon: faLinkedin,
     url: "https://www.linkedin.com/in/vatsalsaxena/",
-    color: "#0077B5",
+    color: "var(--social-linkedin)",
     name: "LinkedIn",
   },
   {
     icon: faInstagram,
     url: "https://www.instagram.com/vatsal.saxena/",
-    color: "#E1306C",
+    color: "var(--social-instagram)",
     name: "Instagram",
   },
 ];
@@ -56,10 +56,7 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* HERO */}
         <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
-            <FontAwesomeIcon icon={faComments} aria-hidden="true" />
-            Let's Connect
-          </span>
+
 
           <h1 className="display-title mb-5">
             Let's Build Something{" "}
@@ -84,7 +81,7 @@ export default function Contact() {
               />
 
               <div className="relative">
-                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
+                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
                   <FontAwesomeIcon icon={faBriefcase} aria-hidden="true" />
                   Social Links
                 </span>
@@ -114,9 +111,9 @@ export default function Contact() {
                     bg-white text-lg shadow-sm
                     transition-all duration-300 ease-out
                     hover:-translate-y-1 hover:border-transparent
-                    hover:shadow-[0_8px_24px_rgba(35,61,255,0.12)]
+                    hover:shadow-brand-hover
                     focus-visible:outline-2 focus-visible:outline-offset-4
-                    focus-visible:outline-[#233DFF]"
+                    focus-visible:outline-brand"
                     style={{
                       "--social-color": social.color,
                     }}
@@ -151,7 +148,7 @@ export default function Contact() {
               {/* AVAILABILITY CARD */}
               <div className="relative mt-auto rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#233DFF]">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand">
                     <FontAwesomeIcon icon={faPaperPlane} aria-hidden="true" />
                   </div>
 
@@ -178,7 +175,7 @@ export default function Contact() {
                   <li className="flex items-start gap-2">
                     <FontAwesomeIcon
                       icon={faCheckCircle}
-                      className="mt-1 shrink-0 text-[#233DFF]"
+                      className="mt-1 shrink-0 text-brand"
                       aria-hidden="true"
                     />
                     Business websites & e-commerce
@@ -186,7 +183,7 @@ export default function Contact() {
                   <li className="flex items-start gap-2">
                     <FontAwesomeIcon
                       icon={faCheckCircle}
-                      className="mt-1 shrink-0 text-[#233DFF]"
+                      className="mt-1 shrink-0 text-brand"
                       aria-hidden="true"
                     />
                     Dashboards & web applications
@@ -194,7 +191,7 @@ export default function Contact() {
                   <li className="flex items-start gap-2">
                     <FontAwesomeIcon
                       icon={faCheckCircle}
-                      className="mt-1 shrink-0 text-[#233DFF]"
+                      className="mt-1 shrink-0 text-brand"
                       aria-hidden="true"
                     />
                     Startup & product collaborations
@@ -208,7 +205,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <div className="h-auto rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
               <div className="mb-7">
-                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
+                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
                   <FontAwesomeIcon icon={faComments} aria-hidden="true" />
                   Contact Me
                 </span>
@@ -229,7 +226,7 @@ export default function Contact() {
               <div className="mt-7 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
                 <FontAwesomeIcon
                   icon={faArrowRight}
-                  className="mt-1 shrink-0 text-[#233DFF]"
+                  className="mt-1 shrink-0 text-brand"
                   aria-hidden="true"
                 />
 

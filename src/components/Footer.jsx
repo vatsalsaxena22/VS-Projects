@@ -59,10 +59,10 @@ const menuLinks = [
 ];
 
 const headingClass =
-  "mb-6 text-[11px] font-bold uppercase tracking-[0.2em]";
+  "mb-6 text-tiny font-bold uppercase tracking-[0.2em]";
 
 const linkClass =
-  "group inline-flex w-fit items-center gap-2.5 text-sm text-gray-500 no-underline transition-all duration-200 hover:translate-x-1 hover:text-[#233DFF] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233DFF]";
+  "group inline-flex w-fit items-center gap-2.5 text-sm text-gray-500 no-underline transition-all duration-200 hover:translate-x-1 hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
 
 export default function Footer() {
   return (
@@ -94,13 +94,13 @@ export default function Footer() {
                 <h2 className="text-xl font-extrabold tracking-tight text-gray-950">
                   VS Projects
                 </h2>
-                <p className="mt-1 text-[10px] font-semibold tracking-[0.19em] text-gray-400">
+                <p className="mt-1 text-micro font-semibold tracking-[0.19em] text-gray-500">
                   BUILD. CREATE. INNOVATE.
                 </p>
               </div>
             </NavLink>
 
-            <p className="mb-7 max-w-md text-sm leading-7 text-gray-500 sm:text-[15px]">
+            <p className="mb-7 max-w-md text-sm leading-7 text-gray-500 sm:text-compact">
               A curated collection of personal projects, experiments, and
               professional work built with creativity, clean code, and modern
               technology.
@@ -108,7 +108,7 @@ export default function Footer() {
 
             {/* SOCIAL LINKS */}
             <div>
-              <p className="mb-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+              <p className="mb-3.5 text-micro font-bold uppercase tracking-[0.18em] text-gray-500">
                 Connect with me
               </p>
 
@@ -121,7 +121,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`Visit my ${label} profile`}
                     title={label}
-                    className="group relative flex size-11 items-center justify-center overflow-hidden rounded-xl border border-gray-200/80 bg-white text-[17px] text-gray-500 no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#233DFF]/25 hover:bg-[#233DFF]/4 hover:text-[#233DFF] hover:shadow-[0_8px_20px_rgba(35,61,255,0.10)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#233DFF]"
+                    className="group relative flex size-11 items-center justify-center overflow-hidden rounded-xl border border-gray-200/80 bg-white text-icon text-gray-500 no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:bg-brand/4 hover:text-brand hover:shadow-social-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand"
                   >
                     <FontAwesomeIcon
                       icon={icon}
@@ -142,14 +142,14 @@ export default function Footer() {
               {techLinks.map((link) => {
                 const content = (
                   <>
-                    <span className="transition-colors duration-200 group-hover:text-[#233DFF]">
+                    <span className="transition-colors duration-200 group-hover:text-brand">
                       {link.label}
                     </span>
 
                     {link.external && (
                       <FontAwesomeIcon
                         icon={faArrowUpRightFromSquare}
-                        className="text-[10px] text-gray-300 transition-colors group-hover:text-[#233DFF]"
+                        className="text-micro text-gray-300 transition-colors group-hover:text-brand"
                         aria-hidden="true"
                       />
                     )}
@@ -194,57 +194,41 @@ export default function Footer() {
                   to={to}
                   end={to === "/"}
                   className={({ isActive }) =>
-                    `group inline-flex w-fit items-center gap-2.5 text-sm no-underline transition-colors duration-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233DFF] ${
+                    `group inline-flex w-fit items-center gap-2.5 text-sm no-underline transition-colors duration-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
                       isActive
-                        ? "font-semibold text-[#233DFF]"
-                        : "text-gray-500 hover:text-[#233DFF]"
+                        ? "font-semibold text-brand"
+                        : "text-gray-500 hover:text-brand"
                     }`
                   }
                 >
                   <FontAwesomeIcon
                     icon={faArrowRight}
-                    className="text-[9px] opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                    className="text-overline opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                   {label}
                 </NavLink>
               ))}
             </div>
-
-            {/* BRAND NOTE */}
-            <div className="group mt-9 flex items-start gap-3.5 rounded-2xl border border-gray-200/80 bg-linear-to-br from-gray-50 to-white p-4 transition-all duration-300 hover:border-[#233DFF]/20 hover:shadow-[0_8px_30px_rgba(35,61,255,0.05)]">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#233DFF]/8 text-[#233DFF]">
-                <FontAwesomeIcon icon={faCode} aria-hidden="true" />
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold tracking-tight text-gray-900">
-                  Made for curious minds.
-                </p>
-                <p className="mt-1 text-xs leading-5 text-gray-500">
-                  Exploring ideas, one project at a time.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
         {/* BOTTOM BAR */}
         <div className="flex flex-col gap-4 border-t border-gray-200/80 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-center text-xs leading-6 text-gray-400 sm:text-left">
+          <p className="text-center text-xs leading-6 text-gray-500 sm:text-left">
             © {new Date().getFullYear()}{" "}
             <span className="font-semibold text-gray-700">VS Projects</span>.
             All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Designed & Developed by{" "}
               <a
                 href="https://vatsalsaxena22.github.io/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-gray-700 underline-offset-4 transition-colors hover:text-[#233DFF] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233DFF]"
+                className="font-semibold text-gray-700 underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Vatsal Saxena
               </a>

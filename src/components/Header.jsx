@@ -62,7 +62,7 @@ function SocialLinks({ className = "", buttonClassName = "" }) {
             rel="noopener noreferrer"
             aria-label={`${label} (opens in a new tab)`}
             title={label}
-            className={`inline-flex items-center justify-center rounded-lg text-gray-500 transition-colors duration-200 hover:bg-[#233dff]/[0.07] hover:text-[#233dff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233dff] motion-reduce:transition-none ${buttonClassName}`}
+            className={`inline-flex items-center justify-center rounded-lg text-gray-500 transition-colors duration-200 hover:bg-brand/[0.07] hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none ${buttonClassName}`}
           >
             <FontAwesomeIcon icon={icon} aria-hidden="true" />
           </a>
@@ -123,17 +123,17 @@ export default function Header() {
     `relative flex h-full items-center px-3.5 text-sm font-medium
     transition-colors duration-200 motion-reduce:transition-none
     focus-visible:outline-2 focus-visible:-outline-offset-2
-    focus-visible:outline-[#233dff]
-    ${isActive ? "text-[#233dff]" : "text-gray-600 hover:text-gray-950"}`;
+    focus-visible:outline-brand
+    ${isActive ? "text-brand" : "text-gray-600 hover:text-gray-950"}`;
 
   const sidebarLink = ({ isActive }) =>
     `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium
     transition-colors motion-reduce:transition-none
     focus-visible:outline-2 focus-visible:outline-offset-2
-    focus-visible:outline-[#233dff]
+    focus-visible:outline-brand
     ${
       isActive
-        ? "bg-[#233dff]/[0.07] text-[#233dff]"
+        ? "bg-brand/[0.07] text-brand"
         : "text-gray-700 hover:bg-gray-50 hover:text-gray-950"
     }`;
 
@@ -142,14 +142,14 @@ export default function Header() {
       <header
         className={`sticky top-0 z-50 border-b bg-white/85 backdrop-blur-xl transition-shadow duration-300 motion-reduce:transition-none ${
           isScrolled
-            ? "border-gray-200 shadow-[0_4px_24px_-12px_rgba(15,23,42,0.18)]"
+            ? "border-gray-200 shadow-header"
             : "border-gray-200/70 shadow-none"
         }`}
       >
         {/* Skip link for keyboard users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-60 focus:rounded-lg focus:bg-[#233dff] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-60 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to content
         </a>
@@ -162,7 +162,7 @@ export default function Header() {
           <NavLink
             to="/"
             onClick={closeMenu}
-            className="group flex shrink-0 items-center gap-3 rounded-lg no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233dff]"
+            className="group flex shrink-0 items-center gap-3 rounded-lg no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             aria-label="VS Projects home"
           >
             <img
@@ -173,10 +173,10 @@ export default function Header() {
               className="shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
             />
             <span className="flex flex-col leading-none">
-              <span className="text-[17px] font-bold tracking-tight text-gray-950">
+              <span className="text-icon font-bold tracking-tight text-gray-950">
                 VS Projects
               </span>
-              <span className="mt-1 text-[11px] font-medium text-gray-500">
+              <span className="mt-1 text-tiny font-medium text-gray-500">
                 by Vatsal Saxena
               </span>
             </span>
@@ -197,7 +197,7 @@ export default function Header() {
                     {/* Active indicator sits on the header's bottom border */}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3.5 -bottom-px h-0.5 origin-center rounded-full bg-[#233dff] transition-transform duration-300 motion-reduce:transition-none ${
+                      className={`absolute inset-x-3.5 -bottom-px h-0.5 origin-center rounded-full bg-brand transition-transform duration-300 motion-reduce:transition-none ${
                         isActive ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -209,7 +209,7 @@ export default function Header() {
             {/* SOCIALS */}
             <SocialLinks
               className="mx-4"
-              buttonClassName="size-9 text-[17px]"
+              buttonClassName="size-9 text-icon"
             />
 
             <NavLink to="/contact" className="main-btn">
@@ -226,7 +226,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233dff] lg:hidden"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
             aria-label="Open navigation"
             aria-expanded={isOpen}
             aria-controls="mobile-sidebar"
@@ -275,7 +275,7 @@ export default function Header() {
             <NavLink
               to="/"
               onClick={closeMenu}
-              className="flex items-center gap-2.5 rounded-lg no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233dff]"
+              className="flex items-center gap-2.5 rounded-lg no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               aria-label="VS Projects home"
             >
               <img
@@ -294,7 +294,7 @@ export default function Header() {
               ref={closeButtonRef}
               type="button"
               onClick={closeMenu}
-              className="inline-flex size-10 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233dff]"
+              className="inline-flex size-10 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               aria-label="Close navigation"
             >
               <FontAwesomeIcon
@@ -325,7 +325,7 @@ export default function Header() {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="size-1.5 rounded-full bg-[#233dff]"
+                          className="size-1.5 rounded-full bg-brand"
                         />
                       )}
                     </>

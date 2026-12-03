@@ -47,7 +47,7 @@ export default function ScrollToTop() {
       title="Back to top"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed bottom-5 right-5 z-50 flex size-12 items-center justify-center rounded-2xl bg-[#233dff] text-lg text-white shadow-lg shadow-[#233dff]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#1b30db] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233dff] sm:bottom-7 sm:right-7 ${
+      className={`fixed bottom-5 right-5 z-50 flex size-12 items-center justify-center rounded-2xl bg-brand text-lg text-white shadow-lg shadow-brand/20 transition-all duration-300 hover:-translate-y-1 hover:bg-brand-hover hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:bottom-7 sm:right-7 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

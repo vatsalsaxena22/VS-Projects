@@ -87,7 +87,7 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#233dff] focus:ring-4 focus:ring-[#233dff]/10 disabled:cursor-not-allowed disabled:bg-gray-50";
+    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-gray-50";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">

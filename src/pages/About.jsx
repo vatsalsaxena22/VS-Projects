@@ -51,26 +51,19 @@ const buildAreas = [
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="page-section"
-    >
+    <section id="about" className="page-section">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* HERO */}
         <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
-            <FontAwesomeIcon icon={faBriefcase} aria-hidden="true" />
-            About Me
-          </span>
-
           <h1 className="display-title mb-5">
-            Building Ideas Into <span className="display-title__accent">Digital Experiences.</span>
+            Building Ideas Into{" "}
+            <span className="display-title__accent">Digital Experiences.</span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
             I'm a Full-Stack Developer passionate about building modern,
-            responsive, and scalable web applications with thoughtful
-            UI/UX and practical engineering.
+            responsive, and scalable web applications with thoughtful UI/UX and
+            practical engineering.
           </p>
         </div>
 
@@ -87,7 +80,7 @@ export default function About() {
             <div className="flex justify-center">
               <div className="relative inline-flex items-center justify-center">
                 <div
-                  className="absolute size-56 rounded-full bg-[#233DFF]/20 blur-3xl sm:size-72"
+                  className="absolute size-56 rounded-full bg-brand/20 blur-3xl sm:size-72"
                   aria-hidden="true"
                 />
 
@@ -107,7 +100,7 @@ export default function About() {
                   <p className="text-xs font-semibold text-gray-900">
                     Full-Stack Developer
                   </p>
-                  <p className="mt-0.5 text-[11px] text-gray-500">
+                  <p className="mt-0.5 text-tiny text-gray-500">
                     Designing & Building
                   </p>
                 </div>
@@ -117,7 +110,7 @@ export default function About() {
             {/* PROFILE CONTENT */}
             <div>
               <div className="mb-6 flex items-center gap-3">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#233DFF]/10 text-[#233DFF] sm:size-14">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand sm:size-14">
                   <FontAwesomeIcon
                     icon={faCode}
                     className="text-xl sm:text-2xl"
@@ -126,7 +119,7 @@ export default function About() {
                 </div>
 
                 <div>
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-brand">
                     The Developer Behind The Projects
                   </p>
 
@@ -138,11 +131,11 @@ export default function About() {
 
               <p className="mb-8 text-base leading-8 text-gray-600 sm:text-lg">
                 I build digital products from frontend interfaces to backend
-                systems. My work spans personal experiments, freelance
-                projects, and professional applications, combining clean
-                code, user-focused design, and practical problem-solving.
-                I enjoy turning ideas into useful digital experiences and
-                continuously exploring better ways to build for the web.
+                systems. My work spans personal experiments, freelance projects,
+                and professional applications, combining clean code,
+                user-focused design, and practical problem-solving. I enjoy
+                turning ideas into useful digital experiences and continuously
+                exploring better ways to build for the web.
               </p>
 
               {/* SKILLS */}
@@ -150,7 +143,7 @@ export default function About() {
                 <div className="mb-4 flex items-center gap-2">
                   <FontAwesomeIcon
                     icon={faBolt}
-                    className="text-[#233DFF]"
+                    className="text-brand"
                     aria-hidden="true"
                   />
 
@@ -163,7 +156,7 @@ export default function About() {
                   {skills.map((skill, index) => (
                     <span
                       key={`${skill}-${index}`}
-                      className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600 transition-colors duration-200 hover:border-[#233DFF]/40 hover:bg-blue-50 hover:text-[#233DFF] sm:text-sm"
+                      className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600 transition-colors duration-200 hover:border-brand/40 hover:bg-blue-50 hover:text-brand sm:text-sm"
                     >
                       {skill}
                     </span>
@@ -177,18 +170,14 @@ export default function About() {
         {/* BUILD AREAS */}
         <div className="my-16 sm:my-20">
           <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
-              <FontAwesomeIcon icon={faCode} aria-hidden="true" />
-              What I Build
-            </span>
-
             <h2 className="display-title mb-5">
-              Ideas across <span className="display-title__accent">the stack.</span>
+              Ideas across{" "}
+              <span className="display-title__accent">the stack.</span>
             </h2>
 
             <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-              From the first interface to the systems behind it, these are
-              some of the areas that shape my work.
+              From the first interface to the systems behind it, these are some
+              of the areas that shape my work.
             </p>
           </div>
 
@@ -196,9 +185,9 @@ export default function About() {
             {buildAreas.map(({ title, description, image }) => (
               <article
                 key={title}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#233DFF]/25 hover:shadow-[0_12px_30px_rgba(35,61,255,0.08)]"
+                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-card-hover"
               >
-                <div className="flex h-44 items-center justify-center overflow-hidden bg-[#F5F6FF] p-3">
+                <div className="flex h-64 items-center justify-center overflow-hidden bg-brand-surface p-3">
                   <img
                     src={image}
                     alt=""
@@ -225,18 +214,13 @@ export default function About() {
 
         {/* ECOSYSTEM HEADER */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
-            <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
-            My Ecosystem
-          </span>
-
           <h2 className="display-title mb-5">
             My Tech <span className="display-title__accent">Trio.</span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-            Three connected spaces for my developer profile, projects,
-            and works across the web.
+            Three connected spaces for my developer profile, projects, and works
+            across the web.
           </p>
         </div>
 

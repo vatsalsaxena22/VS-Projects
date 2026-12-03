@@ -112,9 +112,9 @@ const Projects = () => {
   ].filter(Boolean);
 
   const chipClass = (active) =>
-    `inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233DFF] ${
+    `inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
       active
-        ? "border-[#233DFF] bg-[#233DFF] text-white"
+        ? "border-brand bg-brand text-white"
         : "border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-950"
     }`;
 
@@ -129,7 +129,7 @@ const Projects = () => {
             className="pointer-events-none absolute -inset-x-8 -top-10 bottom-0 -z-10"
             style={{
               backgroundImage:
-                "radial-gradient(rgba(35,61,255,0.14) 1px, transparent 1px)",
+                "radial-gradient(color-mix(in srgb, var(--main-color) 14%, transparent) 1px, transparent 1px)",
               backgroundSize: "22px 22px",
               maskImage:
                 "linear-gradient(to bottom, black 0%, transparent 85%)",
@@ -221,7 +221,7 @@ const Projects = () => {
                 <FontAwesomeIcon
                   icon={faMagnifyingGlass}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm text-gray-400"
+                  className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm text-gray-500"
                 />
                 <input
                   id="project-search"
@@ -230,14 +230,14 @@ const Projects = () => {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search projects"
                   autoComplete="off"
-                  className="h-10 w-full rounded-lg border border-gray-200 bg-white pr-9 pl-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#233DFF] focus:ring-2 focus:ring-[#233DFF]/20 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                  className="h-10 w-full rounded-lg border border-gray-200 bg-white pr-9 pl-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-1.5 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+                    className="absolute top-1/2 right-1.5 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700"
                   >
                     <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
                   </button>
@@ -248,7 +248,7 @@ const Projects = () => {
               <button
                 type="button"
                 onClick={() => setNewestFirst((prev) => !prev)}
-                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233DFF]"
+                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 aria-label={`Sorted ${
                   newestFirst ? "latest" : "oldest"
                 } first. Change sort order`}
@@ -304,7 +304,7 @@ const Projects = () => {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 inline-flex items-center rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233DFF]"
+                className="mt-5 inline-flex items-center rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Clear filters
               </button>
@@ -327,7 +327,7 @@ const Projects = () => {
                 key={title}
                 className="flex items-start gap-4 rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 p-5"
               >
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#233DFF]/[0.08] text-lg text-[#233DFF]">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/[0.08] text-lg text-brand">
                   <FontAwesomeIcon icon={icon} aria-hidden="true" />
                 </span>
                 <div>

@@ -19,10 +19,7 @@ export default function FeaturedProjects() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* SECTION HEADER */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#233DFF]">
-            <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
-            Featured Work
-          </span>
+
 
           <h2 className="display-title mb-4">
             Selected <span className="display-title__accent">Projects.</span>
