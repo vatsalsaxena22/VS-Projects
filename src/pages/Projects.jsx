@@ -12,6 +12,7 @@ import {
 
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
+import PageIntro from "../components/PageIntro";
 import mobileAppIllustration from "../assets/svg/mobile-app.svg";
 
 const ALL = "All";
@@ -139,13 +140,12 @@ const Projects = () => {
           />
 
           <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
-            <div>
-              <h1 className="display-title mb-5">Projects</h1>
-              <p className="max-w-xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-                A running collection of my self-projects, side projects and
-                learning projects. New work is added as it ships.
-              </p>
-            </div>
+            <PageIntro
+              eyebrow="Selected work"
+              title="Projects"
+              description="A running collection of my self-projects, side projects and learning projects. New work is added as it ships."
+              className="mb-0"
+            />
 
             {stats.length > 0 && (
               <div className="flex items-center gap-2 sm:gap-3">

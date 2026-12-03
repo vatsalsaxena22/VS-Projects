@@ -175,10 +175,14 @@
   --shadow-project-card-value: 0 4px 18px rgba(15, 23, 42, 0.045);
   --shadow-project-card-hover-value: 0 18px 36px rgba(15, 23, 42, 0.1);
   --shadow-stats-card-value: 0 2px 12px rgba(15, 23, 42, 0.025);
-  --shadow-card-hover-value: 0 12px 30px color-mix(in srgb, var(--main-color) 8%, transparent);
-  --shadow-card-hover-soft-value: 0 8px 30px color-mix(in srgb, var(--main-color) 5%, transparent);
-  --shadow-brand-hover-value: 0 8px 24px color-mix(in srgb, var(--main-color) 12%, transparent);
-  --shadow-social-hover-value: 0 8px 20px color-mix(in srgb, var(--main-color) 10%, transparent);
+  --shadow-card-hover-value: 0 12px 30px
+    color-mix(in srgb, var(--main-color) 8%, transparent);
+  --shadow-card-hover-soft-value: 0 8px 30px
+    color-mix(in srgb, var(--main-color) 5%, transparent);
+  --shadow-brand-hover-value: 0 8px 24px
+    color-mix(in srgb, var(--main-color) 12%, transparent);
+  --shadow-social-hover-value: 0 8px 20px
+    color-mix(in srgb, var(--main-color) 10%, transparent);
   --shadow-header-value: 0 4px 24px -12px rgba(15, 23, 42, 0.18);
   --shadow-notice-value: 0 18px 45px rgba(15, 23, 42, 0.08);
   --shadow-floating-value: 0 10px 15px -3px rgba(15, 23, 42, 0.1);
@@ -204,7 +208,11 @@ body {
   line-height: 1.7;
   color: var(--text-primary);
   background:
-    radial-gradient(circle at 92% -5%, color-mix(in srgb, var(--main-color) 7.5%, transparent), transparent 28rem),
+    radial-gradient(
+      circle at 92% -5%,
+      color-mix(in srgb, var(--main-color) 7.5%, transparent),
+      transparent 28rem
+    ),
     var(--bg-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -251,16 +259,57 @@ p {
   color: inherit;
 }
 
+main {
+  min-height: calc(100vh - 18rem);
+}
 
-main { min-height: calc(100vh - 18rem); }
+.page-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-space);
+}
 
-.page-section { position: relative; overflow: hidden; background: transparent; padding-block: var(--section-space); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--main-color) 14%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--main-color) 5.5%, transparent);
+  padding: 0.45rem 0.85rem;
+  color: var(--main-color);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
-.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid color-mix(in srgb, var(--main-color) 14%, transparent); border-radius: var(--radius-full); background: color-mix(in srgb, var(--main-color) 5.5%, transparent); padding: 0.45rem 0.85rem; color: var(--main-color); font-size: var(--font-size-eyebrow); font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+.surface-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--surface-color) 94%, transparent);
+  box-shadow: var(--shadow-sm);
+}
 
-.surface-card { border: 1px solid var(--border-color); border-radius: var(--radius-xl); background: color-mix(in srgb, var(--surface-color) 94%, transparent); box-shadow: var(--shadow-sm); }
+.section-title {
+  color: var(--text-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
 
-.section-title { color: var(--text-primary); font-size: var(--font-size-4xl); font-weight: 750; letter-spacing: -0.045em; }
+.page-intro {
+  max-width: 48rem;
+}
+.page-intro .display-title {
+  max-width: 48rem;
+}
+.page-intro__description {
+  max-width: 42rem;
+  color: var(--text-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+}
 
 /* One display scale for every page and section heading. */
 .display-title {
@@ -271,7 +320,16 @@ main { min-height: calc(100vh - 18rem); }
   letter-spacing: -0.052em;
 }
 
-.display-title__accent { color: var(--main-color); }
+.display-title__accent {
+  color: var(--main-color);
+}
+
+@media (max-width: 640px) {
+  .page-intro__description {
+    font-size: var(--font-size-base);
+    line-height: 1.75;
+  }
+}
 
 .page-loader {
   min-height: calc(100vh - 4.5rem);

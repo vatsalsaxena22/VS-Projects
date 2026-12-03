@@ -1,4 +1,5 @@
 import ContactForm from "../components/ContactForm";
+import PageIntro from "../components/PageIntro";
 import teamCollaboration from "../assets/svg/team-collaboration.svg";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -55,25 +56,53 @@ export default function Contact() {
     <section id="contact" className="page-section">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* HERO */}
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
-
-
-          <h1 className="display-title mb-5">
-            Let's Build Something{" "}
-            <span className="display-title__accent">Amazing Together.</span>
-          </h1>
-
-          <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-            Have a project idea, collaboration opportunity, or just want to say
-            hello? Let's talk about what we can build together.
-          </p>
-        </div>
+        <PageIntro
+          eyebrow="Contact Me"
+          title="Let's build something"
+          accent="amazing together."
+          description="Have a project idea, collaboration opportunity, or just want to say hello? Let's talk about what we can build together."
+          className="mb-12 sm:mb-14"
+        />
 
         {/* CONTACT LAYOUT */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* On narrow screens, put the message form first. */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
+            <div className="surface-card h-auto rounded-2xl p-5 sm:p-8 lg:p-10">
+              <div className="mb-7">
+                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+                  <FontAwesomeIcon icon={faComments} aria-hidden="true" />
+                  Contact Me
+                </span>
+
+                <h2 className="mb-3 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
+                  Send Me a Message
+                </h2>
+
+                <p className="leading-7 text-gray-600">
+                  Tell me a little about your idea, project, or requirements.
+                  I'll get back to you as soon as I can.
+                </p>
+              </div>
+
+              <ContactForm />
+
+              <div className="mt-7 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+                <FontAwesomeIcon
+                  icon={faArrowRight}
+                  className="mt-1 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+                <p className="text-sm leading-6 text-gray-500">
+                  I aim to respond within 24 hours.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* LEFT: CONTACT INFO */}
-          <aside className="lg:col-span-5">
-            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-gray-50 p-6 sm:p-8 lg:p-10">
+          <aside className="order-2 lg:order-1 lg:col-span-5">
+            <div className="surface-card relative flex h-full flex-col overflow-hidden rounded-2xl bg-gray-50/70 p-6 sm:p-8 lg:p-10">
               {/* Decoration */}
               <div
                 className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-blue-100/70 blur-3xl"
@@ -201,41 +230,6 @@ export default function Contact() {
             </div>
           </aside>
 
-          {/* RIGHT: CONTACT FORM */}
-          <div className="lg:col-span-7">
-            <div className="h-auto rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
-              <div className="mb-7">
-                <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
-                  <FontAwesomeIcon icon={faComments} aria-hidden="true" />
-                  Contact Me
-                </span>
-
-                <h2 className="mb-3 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
-                  Send Me a Message
-                </h2>
-
-                <p className="leading-7 text-gray-600">
-                  Tell me a little about your idea, project, or requirements.
-                  I'll get back to you as soon as I can.
-                </p>
-              </div>
-
-              <ContactForm />
-
-              {/* RESPONSE NOTE */}
-              <div className="mt-7 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
-                <FontAwesomeIcon
-                  icon={faArrowRight}
-                  className="mt-1 shrink-0 text-brand"
-                  aria-hidden="true"
-                />
-
-                <p className="text-sm leading-6 text-gray-500">
-                  I aim to respond within 24 hours.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

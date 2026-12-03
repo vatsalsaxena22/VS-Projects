@@ -1,231 +1,200 @@
-import myPic from "../assets/Profile.jpg";
-import VSTrio from "../components/VSTrio";
-import skills from "../data/skills";
-import webDevelopment from "../assets/svg/web-development.svg";
-import creativeDesign from "../assets/svg/creative-design.svg";
-import cloudDeployment from "../assets/svg/cloud-deployment.svg";
-import databaseSystems from "../assets/svg/database-systems.svg";
-import mobileApp from "../assets/svg/mobile-app.svg";
-import teamCollaboration from "../assets/svg/team-collaboration.svg";
-
+import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faBriefcase,
+  faArrowRight,
   faCode,
-  faBolt,
-  faLayerGroup,
+  faDatabase,
+  faServer,
 } from "@fortawesome/free-solid-svg-icons";
+
+import myPic from "../assets/Profile.jpg";
+import PageIntro from "../components/PageIntro";
+import VSTrio from "../components/VSTrio";
+import skills from "../data/skills";
 
 const buildAreas = [
   {
-    title: "Web development",
-    description: "Responsive web experiences built to work beautifully.",
-    image: webDevelopment,
+    icon: faCode,
+    title: "Frontend",
+    text: "Responsive interfaces and modern web experiences, with care for usability and detail.",
   },
   {
-    title: "Creative design",
-    description: "Clear, thoughtful interfaces with a distinct visual style.",
-    image: creativeDesign,
+    icon: faServer,
+    title: "Backend",
+    text: "APIs and application logic that keep products reliable and easy to extend.",
   },
   {
-    title: "Cloud deployment",
-    description: "Taking digital products from local builds to the web.",
-    image: cloudDeployment,
+    icon: faDatabase,
+    title: "Data & deployment",
+    text: "Database design, hosting, and the steps that take an application into production.",
   },
-  {
-    title: "Database systems",
-    description: "Organizing application data into dependable foundations.",
-    image: databaseSystems,
-  },
-  {
-    title: "Mobile experiences",
-    description: "Interfaces designed to feel natural on smaller screens.",
-    image: mobileApp,
-  },
-  {
-    title: "Team collaboration",
-    description: "Sharing ideas and building better products together.",
-    image: teamCollaboration,
-  },
+];
+
+const highlights = [
+  { value: "3+", label: "Years building" },
+  { value: "100+", label: "Projects" },
+  { value: "50+", label: "Live projects" },
 ];
 
 export default function About() {
   return (
     <section id="about" className="page-section">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* HERO */}
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
-          <h1 className="display-title mb-5">
-            Building Ideas Into{" "}
-            <span className="display-title__accent">Digital Experiences.</span>
-          </h1>
+        <PageIntro
+          eyebrow="About me"
+          title="Full-Stack Developer"
+          accent="building for the web."
+          description="I turn ideas into practical digital products, from the first interface to the systems behind it."
+          className="mb-10 sm:mb-14"
+        />
 
-          <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-            I'm a Full-Stack Developer passionate about building modern,
-            responsive, and scalable web applications with thoughtful UI/UX and
-            practical engineering.
-          </p>
-        </div>
-
-        {/* MAIN PROFILE CARD */}
-        <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gray-50 p-5 shadow-sm sm:p-8 lg:p-12">
-          {/* Subtle decoration */}
+        {/* PROFILE */}
+        <article className="surface-card relative isolate overflow-hidden rounded-2xl p-4 sm:rounded-3xl sm:p-6 lg:p-8">
           <div
-            className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-blue-100/60 blur-3xl"
             aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-brand/10 blur-3xl"
           />
 
-          <div className="relative grid items-center gap-10 lg:grid-cols-[0.8fr_1.7fr] lg:gap-14">
-            {/* PROFILE IMAGE */}
-            <div className="flex justify-center">
-              <div className="relative inline-flex items-center justify-center">
-                <div
-                  className="absolute size-56 rounded-full bg-brand/20 blur-3xl sm:size-72"
-                  aria-hidden="true"
-                />
-
-                <div className="relative rounded-full bg-white p-2 shadow-xl ring-1 ring-gray-200">
-                  <img
-                    src={myPic}
-                    alt="Portrait of Vatsal Saxena"
-                    width={240}
-                    height={240}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-52 rounded-full object-cover sm:size-60"
-                  />
-                </div>
-
-                <div className="absolute -bottom-2 right-0 rounded-2xl border border-gray-200 bg-white px-4 py-2 shadow-md sm:right-2">
-                  <p className="text-xs font-semibold text-gray-900">
-                    Full-Stack Developer
-                  </p>
-                  <p className="mt-0.5 text-tiny text-gray-500">
-                    Designing & Building
-                  </p>
-                </div>
-              </div>
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(16rem,0.8fr)_1.5fr] lg:items-center lg:gap-12">
+            <div className="relative overflow-hidden rounded-xl bg-gray-100 sm:rounded-2xl">
+              <img
+                src={myPic}
+                alt="Portrait of Vatsal Saxena"
+                width={600}
+                height={700}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/10] lg:aspect-[4/5]"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur sm:bottom-4 sm:left-4">
+                Based in India
+              </span>
             </div>
 
-            {/* PROFILE CONTENT */}
-            <div>
-              <div className="mb-6 flex items-center gap-3">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand sm:size-14">
-                  <FontAwesomeIcon
-                    icon={faCode}
-                    className="text-xl sm:text-2xl"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <div>
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-brand">
-                    The Developer Behind The Projects
-                  </p>
-
-                  <h2 className="text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">
-                    I'm Vatsal Saxena
-                  </h2>
-                </div>
-              </div>
-
-              <p className="mb-8 text-base leading-8 text-gray-600 sm:text-lg">
-                I build digital products from frontend interfaces to backend
-                systems. My work spans personal experiments, freelance projects,
-                and professional applications, combining clean code,
-                user-focused design, and practical problem-solving. I enjoy
-                turning ideas into useful digital experiences and continuously
-                exploring better ways to build for the web.
+            <div className="px-1 pb-1 sm:px-2 lg:px-0">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand">
+                The person behind the projects
               </p>
+              <h2 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
+                Hi, I’m Vatsal.
+              </h2>
 
-              {/* SKILLS */}
-              <div>
-                <div className="mb-4 flex items-center gap-2">
-                  <FontAwesomeIcon
-                    icon={faBolt}
-                    className="text-brand"
-                    aria-hidden="true"
-                  />
-
-                  <h3 className="text-base font-bold text-gray-950 sm:text-lg">
-                    Skills & Technologies
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, index) => (
-                    <span
-                      key={`${skill}-${index}`}
-                      className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600 transition-colors duration-200 hover:border-brand/40 hover:bg-blue-50 hover:text-brand sm:text-sm"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+              <div className="mt-4 max-w-2xl space-y-3 text-sm leading-7 text-gray-600 sm:text-base">
+                <p>
+                  I’m a Full-Stack Developer who enjoys turning ideas into
+                  practical digital products.
+                </p>
+                <p>
+                  My work spans frontend development, backend systems, APIs,
+                  databases, and deployment. I’ve worked on personal projects,
+                  freelance work, and professional applications.
+                </p>
+                <p>
+                  I care about clean implementation, useful interfaces, and
+                  building software that is easy to maintain.
+                </p>
               </div>
+
+              <dl className="mt-6 grid grid-cols-3 divide-x divide-gray-200 border-t border-gray-200 pt-5 sm:mt-8 sm:pt-6">
+                {highlights.map(({ value, label }) => (
+                  <div key={label} className="px-2 first:pl-0 sm:px-4">
+                    <dd className="text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">
+                      {value}
+                    </dd>
+                    <dt className="mt-1 text-[0.68rem] leading-4 text-gray-500 sm:text-xs">
+                      {label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
-        </div>
+        </article>
 
-        {/* BUILD AREAS */}
-        <div className="my-16 sm:my-20">
-          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-            <h2 className="display-title mb-5">
-              Ideas across{" "}
-              <span className="display-title__accent">the stack.</span>
+        {/* EXPERTISE */}
+        <section className="py-12 sm:py-16 lg:py-20" aria-labelledby="expertise-heading">
+          <div className="mb-6 max-w-2xl sm:mb-8">
+            <p className="eyebrow mb-3">What I do</p>
+            <h2 id="expertise-heading" className="section-title text-2xl sm:text-3xl">
+              From idea to production.
             </h2>
-
-            <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-              From the first interface to the systems behind it, these are some
-              of the areas that shape my work.
+            <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-base">
+              I work across the stack to build complete, dependable web
+              experiences.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {buildAreas.map(({ title, description, image }) => (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {buildAreas.map(({ icon, title, text }, index) => (
               <article
                 key={title}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-card-hover"
+                className="surface-card flex gap-4 rounded-2xl p-5 sm:flex-col sm:p-6"
               >
-                <div className="flex h-64 items-center justify-center overflow-hidden bg-brand-surface p-3">
-                  <img
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="mb-1.5 text-base font-bold tracking-tight text-gray-950">
-                    {title}
-                  </h3>
-                  <p className="text-sm leading-6 text-gray-600">
-                    {description}
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand sm:size-12">
+                  <FontAwesomeIcon icon={icon} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="mb-1 text-xs font-semibold tracking-[0.12em] text-gray-400">
+                    0{index + 1}
                   </p>
+                  <h3 className="text-base font-bold text-gray-950">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
                 </div>
               </article>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* DIVIDER */}
-        <div className="my-16 border-t border-gray-200 sm:my-20" />
+        {/* TOOLKIT */}
+        <section
+          className="border-y border-gray-200 py-10 sm:py-12"
+          aria-labelledby="toolkit-heading"
+        >
+          <div className="grid gap-5 sm:gap-8 lg:grid-cols-[minmax(14rem,0.65fr)_1.35fr] lg:items-center">
+            <div>
+              <p className="eyebrow mb-3">My toolkit</p>
+              <h2 id="toolkit-heading" className="section-title text-2xl sm:text-3xl">
+                Tools I work with.
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-gray-600">
+                Technologies I use to shape, build, and ship ideas.
+              </p>
+            </div>
 
-        {/* ECOSYSTEM HEADER */}
-        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <h2 className="display-title mb-5">
-            My Tech <span className="display-title__accent">Trio.</span>
-          </h2>
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Technologies and skills">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full border border-gray-200 bg-white px-3.5 py-2 text-xs font-medium text-gray-600 sm:text-sm"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-          <p className="mx-auto max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-            Three connected spaces for my developer profile, projects, and works
-            across the web.
-          </p>
-        </div>
+        {/* WORK LINKS */}
+        <section className="pt-12 sm:pt-16 lg:pt-20" aria-labelledby="work-heading">
+          <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow mb-3">Across the web</p>
+              <h2 id="work-heading" className="section-title text-2xl sm:text-3xl">
+                Explore my work.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-gray-600 sm:text-base">
+                A few connected spaces for my profile, projects, and software
+                experiments.
+              </p>
+            </div>
+            <NavLink to="/projects" className="main-btn w-full sm:w-auto">
+              Browse projects
+              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+            </NavLink>
+          </div>
 
-        {/* VS TRIO */}
-        <VSTrio />
+          <VSTrio />
+        </section>
       </div>
     </section>
   );
