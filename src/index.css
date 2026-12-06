@@ -335,6 +335,54 @@ main {
   min-height: calc(100vh - 4.5rem);
 }
 
+.mobile-contact-bar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .mobile-contact-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--brand-border);
+    background: color-mix(in srgb, var(--bg-color) 94%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobile-contact-bar a {
+    display: flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.85rem;
+    font-weight: 600;
+    font-size: var(--font-size-icon);
+    text-decoration: none;
+  }
+  .mobile-contact-bar a span {
+    font-size: var(--font-size-compact);
+  }
+
+  .mobile-contact-bar__call {
+    background: var(--main-color);
+    color: var(--light);
+  }
+
+  .mobile-contact-bar__whatsapp {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  .scroll-to-top {
+    bottom: 5.5rem;
+  }
+}
+
 .logo-preloader {
   position: fixed;
   inset: 0;

@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageLoader from "./components/PageLoader";
 import ScrollToTop from "./components/ScrollToTop";
+import MobileContactBar from "./components/MobileContactBar";
 import RouteSEO from "./components/RouteSEO";
 
 import { Analytics } from "@vercel/analytics/react";
@@ -24,10 +25,9 @@ function App() {
       <ScrollToTop />
       <RouteSEO />
 
-      <Header />
-
-      <main>
-        <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<PageLoader />}>
+        <Header />
+        <main>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
@@ -35,10 +35,11 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Suspense>
-      </main>
+        </main>
 
-      <Footer />
+        <Footer />
+        <MobileContactBar />
+      </Suspense>
 
       <Analytics />
       <SpeedInsights />
