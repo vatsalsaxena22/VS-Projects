@@ -359,7 +359,7 @@ main {
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    border-radius: 0.85rem;
+    /* border-radius: 0.85rem; */
     font-weight: 600;
     font-size: var(--font-size-icon);
     text-decoration: none;
@@ -428,11 +428,11 @@ main {
 .main-btn {
   background-color: var(--main-color);
   padding: 10px 20px;
-  margin: 5px 10px 5px 0;
   color: var(--light);
   border-radius: var(--radius-sm);
   border: 1px solid var(--main-color);
   box-shadow: 4px 4px 0px 0px var(--dark);
+  transform: translateX(-4px);
   transition: var(--transition);
   text-decoration: none;
 

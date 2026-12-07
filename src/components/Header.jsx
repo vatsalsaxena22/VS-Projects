@@ -213,7 +213,7 @@ export default function Header() {
             />
 
             <NavLink to="/contact" className="main-btn">
-              Contact
+              Let's Connect
               <FontAwesomeIcon
                 icon={faArrowRight}
                 aria-hidden="true"

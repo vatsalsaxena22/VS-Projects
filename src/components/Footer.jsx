@@ -228,13 +228,15 @@ export default function Footer() {
                 href="https://vatsalsaxena22.github.io/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-gray-700 underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="text-[#233dff] font-bold underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Vatsal Saxena
               </a>
             </p>
           </div>
         </div>
+
+        <div className="my-20 sm:my-0"></div>
       </div>
     </footer>
   );

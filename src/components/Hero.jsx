@@ -10,8 +10,6 @@ import {
 
 import heroImg from "../assets/programming.svg";
 
-const stack = ["React", "Vite", "Tailwind CSS", "JavaScript"];
-
 export default function Hero() {
   return (
     <section className="hero-section relative isolate overflow-hidden bg-white">
@@ -26,24 +24,12 @@ export default function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-64 w-64 rounded-full bg-sky-200/40 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-64 w-64 rounded-full bg-[#233dff]/10 blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:gap-14 sm:px-8 sm:py-10 lg:grid-cols-2 lg:gap-16 lg:py-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:gap-14 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:py-24">
         {/* CONTENT */}
         <div className="flex flex-col items-start text-start lg:items-start lg:text-left">
-          {/* Eyebrow pill */}
-          <p
-            className=" mb-5 inline-flex items-center gap-2 rounded-full border border-[#233dff]/20 bg-[#233dff]/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#233dff] sm:text-xs"
-          
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#233dff] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#233dff]" />
-            </span>
-            Build. Create. Innovate.
-          </p>
-
           {/* Heading */}
           <h1 className="mb-5 max-w-2xl text-balance text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl lg:text-[4.25rem]">
             Ideas, experiments{" "}
@@ -53,17 +39,13 @@ export default function Hero() {
           {/* Description */}
           <p className=" mb-8 max-w-xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
             Welcome to{" "}
-            <strong className="font-semibold text-gray-900">
-              VS Projects
-            </strong>
-            . Ideas, experiments, and real-world products built along my coding journey each one a problem explored and brought to life with code.
+            <strong className="font-semibold text-gray-900">VS Projects</strong>
+            . Ideas, experiments, and real-world products built along my coding
+            journey each one a problem explored and brought to life with code.
           </p>
 
           {/* Actions: stacked & full-width on mobile, inline from sm up */}
-          <div
-            className=" flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
-            style={{ "--d": "240ms" }}
-          >
+          <div className=" flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
             <NavLink
               to="/projects"
               className="main-btn group w-full justify-center sm:w-auto"
@@ -83,26 +65,6 @@ export default function Hero() {
               <FontAwesomeIcon icon={faCode} aria-hidden="true" />
               About Me
             </NavLink>
-          </div>
-
-          {/* Tech stack */}
-          <div
-            className=" mt-9 flex flex-col items-center gap-3 lg:items-start"
-            style={{ "--d": "320ms" }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">
-              Built with
-            </span>
-            <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
-              {stack.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-gray-200 bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 shadow-sm backdrop-blur sm:text-sm"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
